@@ -1,0 +1,883 @@
+{
+  "info": {
+    "name": "Tazaj Admin Panel API Collection",
+    "description": "Complete API collection for Tazaj Admin Panel Firebase Functions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://us-central1-tazaj-f2cf6.cloudfunctions.net",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "YOUR_FIREBASE_ID_TOKEN",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "YOUR_USER_ID",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"email\": \"user@example.com\",\n    \"password\": \"password123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-loginUser",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-loginUser"]
+            }
+          }
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"email\": \"newuser@example.com\",\n    \"password\": \"password123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-registerUser",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-registerUser"]
+            }
+          }
+        },
+        {
+          "name": "Send Password Reset Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"email\": \"user@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-sendPasswordResetEmail",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-sendPasswordResetEmail"]
+            }
+          }
+        },
+        {
+          "name": "Confirm Password Reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"oobCode\": \"reset_code_from_email\",\n    \"newPassword\": \"newpassword123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-confirmPasswordReset",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-confirmPasswordReset"]
+            }
+          }
+        },
+        {
+          "name": "Add Admin Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"email\": \"admin@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-addAdminRole",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-addAdminRole"]
+            }
+          }
+        },
+        {
+          "name": "Delete User By Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"email\": \"user@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/authentication-deleteUserByEmail",
+              "host": ["{{baseUrl}}"],
+              "path": ["authentication-deleteUserByEmail"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user-getUserProfile",
+              "host": ["{{baseUrl}}"],
+              "path": ["user-getUserProfile"]
+            }
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"profileData\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"phoneNumber\": \"+1234567890\",\n      \"profilePicture\": \"https://example.com/avatar.jpg\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user-updateUserProfile",
+              "host": ["{{baseUrl}}"],
+              "path": ["user-updateUserProfile"]
+            }
+          }
+        },
+        {
+          "name": "Delete User Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"password\": \"current_password\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user-deleteUserAccount",
+              "host": ["{{baseUrl}}"],
+              "path": ["user-deleteUserAccount"]
+            }
+          }
+        },
+        {
+          "name": "Get User Stats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/user-getUserStats",
+              "host": ["{{baseUrl}}"],
+              "path": ["user-getUserStats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Address Management",
+      "item": [
+        {
+          "name": "Get User Addresses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/address-getUserAddresses",
+              "host": ["{{baseUrl}}"],
+              "path": ["address-getUserAddresses"]
+            }
+          }
+        },
+        {
+          "name": "Add Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"addressData\": {\n      \"name\": \"John Doe\",\n      \"phoneNumber\": \"+1234567890\",\n      \"street\": \"123 Main St\",\n      \"city\": \"New York\",\n      \"state\": \"NY\",\n      \"postalCode\": \"10001\",\n      \"country\": \"USA\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/address-addAddress",
+              "host": ["{{baseUrl}}"],
+              "path": ["address-addAddress"]
+            }
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"addressId\": \"address_id_here\",\n    \"addressData\": {\n      \"name\": \"John Doe\",\n      \"street\": \"456 Oak Ave\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/address-updateAddress",
+              "host": ["{{baseUrl}}"],
+              "path": ["address-updateAddress"]
+            }
+          }
+        },
+        {
+          "name": "Delete Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"addressId\": \"address_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/address-deleteAddress",
+              "host": ["{{baseUrl}}"],
+              "path": ["address-deleteAddress"]
+            }
+          }
+        },
+        {
+          "name": "Set Default Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"addressId\": \"address_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/address-setDefaultAddress",
+              "host": ["{{baseUrl}}"],
+              "path": ["address-setDefaultAddress"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"categoryId\": \"category_id_optional\",\n    \"brandId\": \"brand_id_optional\",\n    \"searchQuery\": \"search_term_optional\",\n    \"minPrice\": 10,\n    \"maxPrice\": 100,\n    \"sortBy\": \"createdAt\",\n    \"sortOrder\": \"desc\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-getAllProducts",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-getAllProducts"]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"productId\": \"product_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-getProductById",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-getProductById"]
+            }
+          }
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"query\": \"search_term\",\n    \"limit\": 10,\n    \"categoryId\": \"category_id_optional\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-searchProducts",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-searchProducts"]
+            }
+          }
+        },
+        {
+          "name": "Get Featured Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"limit\": 10\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-getFeaturedProducts",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-getFeaturedProducts"]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"categoryId\": \"category_id_here\",\n    \"page\": 1,\n    \"limit\": 20\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-getProductsByCategory",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-getProductsByCategory"]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Brand",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"brandId\": \"brand_id_here\",\n    \"page\": 1,\n    \"limit\": 20\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/products-getProductsByBrand",
+              "host": ["{{baseUrl}}"],
+              "path": ["products-getProductsByBrand"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart Management",
+      "item": [
+        {
+          "name": "Get User Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart-getUserCart",
+              "host": ["{{baseUrl}}"],
+              "path": ["cart-getUserCart"]
+            }
+          }
+        },
+        {
+          "name": "Add To Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"productId\": \"product_id_here\",\n    \"quantity\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart-addToCart",
+              "host": ["{{baseUrl}}"],
+              "path": ["cart-addToCart"]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item Quantity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"productId\": \"product_id_here\",\n    \"quantity\": 2\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart-updateCartItemQuantity",
+              "host": ["{{baseUrl}}"],
+              "path": ["cart-updateCartItemQuantity"]
+            }
+          }
+        },
+        {
+          "name": "Remove From Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"productId\": \"product_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart-removeFromCart",
+              "host": ["{{baseUrl}}"],
+              "path": ["cart-removeFromCart"]
+            }
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart-clearCart",
+              "host": ["{{baseUrl}}"],
+              "path": ["cart-clearCart"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"page\": 1,\n    \"limit\": 10\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders-getUserOrders",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders-getUserOrders"]
+            }
+          }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"orderId\": \"order_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders-getOrderById",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders-getOrderById"]
+            }
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"orderData\": {\n      \"shippingAddress\": {\n        \"name\": \"John Doe\",\n        \"street\": \"123 Main St\",\n        \"city\": \"New York\",\n        \"state\": \"NY\",\n        \"postalCode\": \"10001\",\n        \"country\": \"USA\"\n      },\n      \"paymentMethod\": \"credit_card\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders-createOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders-createOrder"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"orderId\": \"order_id_here\",\n    \"reason\": \"Changed my mind\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders-cancelOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders-cancelOrder"]
+            }
+          }
+        },
+        {
+          "name": "Track Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"uid\": \"{{userId}}\",\n    \"orderId\": \"order_id_here\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders-trackOrder",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders-trackOrder"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories (HTTP)",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories-getAllCategories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-getAllCategories"]
+            }
+          }
+        },
+        {
+          "name": "Get Category By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories-getCategoryById?id=category_id_here",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-getCategoryById"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "category_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories-searchCategories?query=search_term",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-searchCategories"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "search_term"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Category Name\",\n  \"description\": \"Category Description\",\n  \"imageUrl\": \"https://example.com/image.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories-createCategory",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-createCategory"]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Category Name\",\n  \"description\": \"Updated Description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories-updateCategory?id=category_id_here",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-updateCategory"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "category_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories-deleteCategory?id=category_id_here",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories-deleteCategory"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "category_id_here"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMS Authentication",
+      "item": [
+        {
+          "name": "Send OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"phoneNumber\": \"+1234567890\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/infoBip-sendOtpHandler",
+              "host": ["{{baseUrl}}"],
+              "path": ["infoBip-sendOtpHandler"]
+            }
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"phoneNumber\": \"+1234567890\",\n    \"otp\": \"123456\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/infoBip-verifyOtpHandler",
+              "host": ["{{baseUrl}}"],
+              "path": ["infoBip-verifyOtpHandler"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
